@@ -9,6 +9,11 @@ mentah, menggerakkan jam animasi tepat `1/fps`, mengambil screenshot tiap frame,
 menyintesis soundtrack di `OfflineAudioContext` pada jam yang sama, lalu
 meng-encode dengan ffmpeg.
 
+Setiap render punya lead-in dan outro. Lead-in adalah slate Webiko — latar kertas
+biru, kotak kuning bertanda W, dan nama halaman yang sedang disusun — bukan layar
+hitam kosong. Outro mengumpulkan semua kursor ke satu simpul di tengah layar,
+lalu overlay memudar ke halaman asli.
+
 ```bash
 npx swarm-render https://example.com out.mp4
 ```
