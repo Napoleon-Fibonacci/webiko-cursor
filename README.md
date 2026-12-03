@@ -62,6 +62,13 @@ Bentuk posisional juga jalan: `swarm-render <url> <out.mp4> <speed>`. Host polos
 (`example.com`) dianggap `https://example.com`; path lokal tetap diperlakukan
 sebagai file.
 
+Kalau menjalankan langsung dari folder repo (belum lewat registry):
+
+```bash
+node bin/swarm-render.js example.com
+npm test
+```
+
 ### Flag
 
 | Flag | Default | Fungsinya |
@@ -85,8 +92,11 @@ sebagai file.
 | `--blur` | mati | pertahankan `backdrop-filter` (lebih lambat) |
 | `--encoder=` | `auto` | `libx264`, `h264_amf`, `h264_nvenc`, `h264_videotoolbox` |
 | `--cpu-encode` | mati | paksa `libx264` |
-| `--no-sandbox` | otomatis di Termux/root | teruskan `--no-sandbox` ke Chrome |
+| `--no-sandbox` | otomatis di container/Termux/root | teruskan `--no-sandbox` ke Chrome |
+| `--gpu-mode=forced` | mati | paksa ANGLE/D3D11 + rasterisasi GPU |
 | `--headless=` | `new` | `new` atau `old` |
+| `--cap-size=WxH` | `1280x720` saat 1080p | ukuran tangkapan yang diperkecil (mode live) |
+| `--debug` | mati | detail per frame, event suara, long task, dan log ffmpeg |
 | `--keep-temp` | mati | simpan frame + audio sementara |
 | `--live` | mati | mode screencast real-time lama |
 | `--tiktok` | mati | sekalian render salinan vertikal 1080x1920 |
@@ -113,6 +123,11 @@ jadi tidak ada tile blank yang muncul di tengah rekaman. Untuk halaman berat
 lebih baik daripada hasil yang bolong. Pakai `--no-warm` kalau ingin cepat dan
 menerima risikonya.
 
+Renderer juga memeriksa hasil tangkapan, bukan cuma jumlah layer. Kalau batas
+item terlampaui, muncul peringatan bahwa bagian akhir halaman mungkin hilang —
+bukan "selesai" diam-diam. Background yang kebetulan sama dengan warna halaman
+tetap dicatat, jadi section gelap di atas body terang tidak berubah transparan.
+
 ## Termux (Android)
 
 ```bash
@@ -127,7 +142,7 @@ swarm-render --url=https://example.com --out=/sdcard/Download/out.mp4 \
 Catatan untuk ponsel:
 
 - Tidak ada encoder H.264 hardware: pakai `--cpu-encode` (libx264). 1080p60 bisa,
-  tapi lambat; 720p30 adalah default yang waras.
+  tapi lambat; 720p30 pilihan yang lebih waras di ponsel.
 - Chromium di Termux harus jalan dengan `--no-sandbox` (paket ini menambahkannya
   otomatis saat mendeteksi `$PREFIX`).
 - Render halaman ~20 detik bisa makan beberapa menit. Tetap colok charger dan
