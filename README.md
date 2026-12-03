@@ -30,7 +30,7 @@ Renderer mencari Chrome di lokasi instalasi umum, lalu jatuh ke `google-chrome`,
 `chromium`, `chromium-browser`, dan `$PREFIX/bin` (Termux). ffmpeg dicari di
 `PATH`.
 
-Mau menimpa lokasinya:
+Mau menentukan lokasi Chrome/ffmpeg sendiri:
 
 ```bash
 CHROME_PATH=/path/to/chrome FFMPEG_PATH=/path/to/ffmpeg npx swarm-render ...
@@ -213,7 +213,7 @@ shortcut keyboard, dan screenshot untuk iframe cross-origin.
    hero — baru menyuntikkan `swarm.js`.
 3. Menahan `engine.start()`, mengganti `requestAnimationFrame`, lalu menggerakkan
    jam animasi tepat `1/fps` dan mengambil screenshot tiap frame: lead-in (swarm
-   mengelilingi viewport), rebuild, lalu outro tempat swarm berputar masuk
+   mengelilingi slate Webiko), rebuild, lalu outro tempat swarm berputar masuk
    membentuk simpul di tengah layar dan overlay memudar. Auto-scroll memakai
    langkah piksel bulat; scroll anchoring dan `scroll-behavior: smooth` dimatikan
    dulu supaya browser tidak menggeser halaman sendiri di tengah rekaman.
@@ -236,10 +236,25 @@ yang menolak stepping deterministik, tapi bisa kehilangan frame di mesin lambat.
 - Chrome headless tidak bisa melewati bot challenge atau login untukmu.
 - Iframe cross-origin digambar dari screenshot saat klik; ekstensi butuh gesture
   pengguna untuk itu.
+- Embed YouTube (`youtube.com`, `youtube-nocookie.com`, `youtu.be`) sengaja
+  dilewati. Tangkapan cross-origin-nya biasanya consent wall atau halaman
+  "configuration error", jadi section-nya dibiarkan bersih daripada menampilkan
+  kotak rusak.
 - Font berasal dari halaman. Di Linux/Termux polos, pasang `fontconfig` + paket
   font kalau teks tampil sebagai kotak.
 - Halaman dengan `prefers-reduced-motion: reduce` bisa mematikan animasinya
   sendiri; overlay tidak bergantung pada itu.
+
+## Tes
+
+```bash
+npm test
+```
+
+Tes berjalan tanpa browser dan tanpa dependensi: `scripts/page-runtime.js`
+diuji dengan window tiruan. Yang dicek antara lain scroll lock, pemanasan media,
+jam deterministik, gesture build, gather/fade outro, event suara, dan potongan
+audio offline.
 
 ## Kredit
 
