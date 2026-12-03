@@ -1,0 +1,46 @@
+{
+  "name": "swarm-render",
+  "version": "0.2.3",
+  "description": "Render any page's swarm-rebuild animation to MP4 with synthesized audio, using headless Chrome + ffmpeg. Zero npm dependencies.",
+  "license": "MIT",
+  "bin": {
+    "swarm-render": "bin/swarm-render.js"
+  },
+  "exports": {
+    "./swarm.js": "./swarm-rebuild/swarm.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "scripts/render-video.js",
+    "scripts/page-runtime.js",
+    "swarm-rebuild/swarm.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux",
+    "android"
+  ],
+  "keywords": [
+    "chrome",
+    "cdp",
+    "headless",
+    "video",
+    "mp4",
+    "ffmpeg",
+    "screen-recording",
+    "animation",
+    "web-audio",
+    "termux"
+  ],
+  "scripts": {
+    "render": "node scripts/render-video.js",
+    "test": "node --test"
+  }
+}
