@@ -1,4 +1,6 @@
-# swarm-render
+# webiko-cursor
+
+`@webiko/swarm-render` — render halaman apa pun jadi MP4 animasi swarm.
 
 Ubah halaman web apa pun menjadi MP4 mulus berisi animasi **Swarm Rebuild** —
 overlay tempat sekumpulan kursor agen menggambar setiap kotak dengan crosshair,
@@ -15,7 +17,7 @@ hitam kosong. Outro mengumpulkan semua kursor ke satu simpul di tengah layar,
 lalu overlay memudar ke halaman asli.
 
 ```bash
-npx swarm-render https://example.com out.mp4
+npx @webiko/swarm-render https://example.com out.mp4
 ```
 
 ## Kebutuhan
@@ -33,29 +35,29 @@ Renderer mencari Chrome di lokasi instalasi umum, lalu jatuh ke `google-chrome`,
 Mau menentukan lokasi Chrome/ffmpeg sendiri:
 
 ```bash
-CHROME_PATH=/path/to/chrome FFMPEG_PATH=/path/to/ffmpeg npx swarm-render ...
+CHROME_PATH=/path/to/chrome FFMPEG_PATH=/path/to/ffmpeg npx @webiko/swarm-render ...
 # atau
-npx swarm-render --browser=/path/to/chrome --ffmpeg=/path/to/ffmpeg ...
+npx @webiko/swarm-render --browser=/path/to/chrome --ffmpeg=/path/to/ffmpeg ...
 ```
 
 ## Pemakaian
 
 ```bash
 # satu baris: default 1080p60, output otomatis dist/<host>-1920x1080.mp4
-npx swarm-render example.com
+npx @webiko/swarm-render example.com
 
 # landscape desktop, 1080p60, audio, tahan 2 detik di halaman jadi
-npx swarm-render \
+npx @webiko/swarm-render \
   --url=https://www.webiko.my.id/ \
   --out=dist/webiko.mp4 \
   --size=1920x1080 --fps=60 --quality=85 \
   --hold=2000 --timeout=600
 
 # pratinjau 720p cepat
-npx swarm-render --url=./demo/index.html --out=preview.mp4 --size=1280x720 --fps=30
+npx @webiko/swarm-render --url=./demo/index.html --out=preview.mp4 --size=1280x720 --fps=30
 
 # sekalian bikin salinan vertikal 1080x1920 untuk upload
-npx swarm-render --url=https://example.com --out=out.mp4 --tiktok
+npx @webiko/swarm-render --url=https://example.com --out=out.mp4 --tiktok
 ```
 
 Bentuk posisional juga jalan: `swarm-render <url> <out.mp4> <speed>`. Host polos
@@ -133,7 +135,7 @@ tetap dicatat, jadi section gelap di atas body terang tidak berubah transparan.
 ```bash
 pkg update
 pkg install nodejs-lts chromium ffmpeg
-npm i -g swarm-render
+npm i -g @webiko/swarm-render
 
 swarm-render --url=https://example.com --out=/sdcard/Download/out.mp4 \
   --size=1280x720 --fps=30 --cpu-encode --timeout=900
@@ -194,11 +196,11 @@ disimpan ke folder temp sebelum di-encode, jadi sisakan ruang beberapa GB.
 Animasi itu sendiri adalah content script biasa — tidak perlu instal ekstensi:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/swarm-render/swarm-rebuild/swarm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@webiko/swarm-render/extensions/swarm-rebuild/swarm.js"></script>
 ```
 
 Ia mulai saat load, menggambar di atas halaman, dan membiarkan halaman tetap utuh
-saat selesai. Versi ekstensi di `swarm-rebuild/` menambahkan tombol toolbar,
+saat selesai. Versi ekstensi di `extensions/swarm-rebuild/` menambahkan tombol toolbar,
 shortcut keyboard, dan screenshot untuk iframe cross-origin.
 
 ## Cara kerjanya
@@ -256,10 +258,27 @@ diuji dengan window tiruan. Yang dicek antara lain scroll lock, pemanasan media,
 jam deterministik, gesture build, gather/fade outro, event suara, dan potongan
 audio offline.
 
+## Publish
+
+Paket ini dipublikasikan sebagai `@webiko/swarm-render`. Scope `webiko` harus
+dimiliki akun/org npm yang sama.
+
+```bash
+npm login                      # sekali saja
+npm publish                    # prepublishOnly menjalankan npm test
+npm view @webiko/swarm-render  # cek hasil
+npm i -g @webiko/swarm-render  # uji dari registry
+swarm-render --help
+```
+
+Versi dinaikkan dulu (`npm version patch|minor|major`) sebelum publish ulang.
+Kalau scope `webiko` tidak bisa diklaim, ganti nama paket ke scope akunmu
+(`@<username>/swarm-render`) di `package.json`.
+
 ## Kredit
 
 Ide dan motion design aslinya bukan milik proyek ini. Animasi di
-`swarm-rebuild/swarm.js` diadaptasi dari:
+`extensions/swarm-rebuild/swarm.js` diadaptasi dari:
 
 - **Swarm** — [Joel Califa](https://joelcalifa.com) ([@califa](https://github.com/califa),
   [demo](https://califa.github.io/swarm-site/),
@@ -268,7 +287,7 @@ Ide dan motion design aslinya bukan milik proyek ini. Animasi di
   duplikat), ruler, dan tampilan keseluruhan.
 - **Swarm Rebuild / swarm-cursors** — [Dhvanil Patel](https://github.com/DhvanilPatel/swarm-cursors).
   Ekstensi Chrome yang membawa engine animasi itu ke halaman mana pun;
-  `swarm-rebuild/swarm.js` di repo ini berasal dari sana.
+  `extensions/swarm-rebuild/swarm.js` di repo ini berasal dari sana.
 
 Yang ditambahkan proyek ini: renderer headless deterministik, penyiapan
 gambar/video sebelum rekaman, sintesis audio offline frame-locked, encoding
@@ -282,7 +301,7 @@ Proyek lain yang mirip tapi **tidak** dipakai di sini:
 
 Kode renderer, CLI, dan tooling di repo ini: **MIT**.
 
-Engine animasi di `swarm-rebuild/swarm.js` berasal dari karya Joel Califa dan
+Engine animasi di `extensions/swarm-rebuild/swarm.js` berasal dari karya Joel Califa dan
 Dhvanil Patel yang **tidak menyertakan lisensi eksplisit**. Kalau kamu ingin
 memakai ulang bagian animasi itu di luar proyek ini, tanyakan dulu ke kedua
 penulisnya.

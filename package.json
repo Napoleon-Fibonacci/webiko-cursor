@@ -1,5 +1,5 @@
 {
-  "name": "swarm-render",
+  "name": "@webiko/swarm-render",
   "version": "0.2.3",
   "description": "Render any page's swarm-rebuild animation to MP4 with synthesized audio, using headless Chrome + ffmpeg. Zero npm dependencies.",
   "license": "MIT",
@@ -7,17 +7,29 @@
     "swarm-render": "bin/swarm-render.js"
   },
   "exports": {
-    "./swarm.js": "./swarm-rebuild/swarm.js",
+    "./swarm.js": "./extensions/swarm-rebuild/swarm.js",
     "./package.json": "./package.json"
   },
   "files": [
     "bin",
     "scripts/render-video.js",
     "scripts/page-runtime.js",
-    "swarm-rebuild/swarm.js",
+    "extensions/swarm-rebuild/swarm.js",
+    "demo/index.html",
     "README.md",
     "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Napoleon-Fibonacci/webiko-cursor.git"
+  },
+  "homepage": "https://github.com/Napoleon-Fibonacci/webiko-cursor#readme",
+  "bugs": {
+    "url": "https://github.com/Napoleon-Fibonacci/webiko-cursor/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -41,6 +53,7 @@
   ],
   "scripts": {
     "render": "node scripts/render-video.js",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   }
 }

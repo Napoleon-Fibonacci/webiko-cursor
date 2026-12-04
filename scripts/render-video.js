@@ -3,9 +3,9 @@
 // Zero npm deps: raw CDP over Node's WebSocket + a local Chrome/Chromium + ffmpeg.
 //
 // usage:
-//   npx swarm-render <url> [out.mp4] [speed]
-//   npx swarm-render example.com            # bare host works; output is auto-named
-//   npx swarm-render --url=<url> --out=<file> --speed=2 --size=1920x1080 --no-hud --hold=2000
+//   npx @webiko/swarm-render <url> [out.mp4] [speed]
+//   npx @webiko/swarm-render example.com            # bare host works; output is auto-named
+//   npx @webiko/swarm-render --url=<url> --out=<file> --speed=2 --size=1920x1080 --no-hud --hold=2000
 //
 // flags:
 //   --url=      page to rebuild (http(s)://, a bare host, or a local .html path)
@@ -120,7 +120,7 @@ try {
   console.error("page-runtime.js is missing next to render-video.js; reinstall swarm-render.");
   process.exit(1);
 }
-let swarmJs = fs.readFileSync(path.join(repo, "swarm-rebuild/swarm.js"), "utf8");
+let swarmJs = fs.readFileSync(path.join(repo, "extensions/swarm-rebuild/swarm.js"), "utf8");
 // Backdrop blurs re-sample the page every composited frame. At 1080p on an
 // integrated GPU that alone drops the animation below 40fps, so recordings can
 // swap them for the flat background the overlay already paints underneath.

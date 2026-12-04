@@ -4,7 +4,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-src="$root/swarm-rebuild"
+src="$root/extensions/swarm-rebuild"
 version="$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$src/manifest.json" | head -n 1)"
 out="$root/dist/swarm-rebuild-$version.zip"
 
